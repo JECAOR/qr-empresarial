@@ -366,6 +366,35 @@ levantan su propio servidor en el puerto 4173 y no dependen de esto.
 Su propio [README](frontend-react/README.md) explica cómo levantarlo, sus
 pruebas y qué hubo que adaptar del ejemplo de la guía.
 
+## Prueba de concepto: previsión de actividad
+
+En `poc-prevision/` hay un **componente independiente** que no forma parte de la
+aplicación y no la modifica. Explora si con los datos que el sistema ya registra
+—cada escaneo, visita y clic, en la tabla `evento`— se puede estimar la
+actividad de la próxima semana de un negocio.
+
+| | |
+|---|---|
+| Línea base (repetir la semana anterior) | MAE 1,68 |
+| Modelo (día de la semana + tendencia) | MAE **1,40** |
+| Mejora | **16,6 %**, sobre un criterio del 15 % fijado de antemano |
+
+**Y hoy no se puede aplicar**, lo que también es un resultado. El modelo necesita
+ocho semanas de historia por perfil y ninguno llega: el que más tiene acumula
+dos. Además esos eventos vienen del desarrollo y de ensayos, no de gente
+escaneando un código real, así que el reloj no ha empezado a correr. Por eso el
+modelo se valida sobre una serie simulada, declarada como tal.
+
+Se ejecuta en Google Colab, sin instalar nada:
+
+```bash
+# opcional, para la parte con datos reales
+node poc-prevision/exportar-eventos.mjs
+```
+
+El detalle —cómo ejecutarlo, qué demuestra, qué no, las limitaciones y cómo se
+integraría si se adoptara— está en [`poc-prevision/README.md`](poc-prevision/README.md).
+
 ## Estructura de carpetas
 
 ```text
@@ -410,6 +439,10 @@ qr-empresarial/
 │   ├── src/                         # components/, pages/, services/, context/,
 │   │                                #   hooks/, styles/, assets/, pruebas/
 │   └── pruebas-e2e/                 # Playwright, con su propio README
+├── poc-prevision/                   # prueba de concepto, componente aparte
+│   ├── prevision-prueba-de-concepto.ipynb   # se ejecuta en Google Colab
+│   ├── exportar-eventos.mjs        # vuelca la tabla evento a CSV
+│   └── README.md
 ├── database/
 │   ├── schema.sql
 │   ├── seed.sql
