@@ -58,35 +58,41 @@ concreto tenga esa actividad.
 
 ## Cómo ejecutarlo
 
-### 1. El cuaderno (no necesita nada instalado)
+### 1. El cuaderno (no necesita nada instalado ni descargado)
 
-1. Abre [Google Colab](https://colab.research.google.com).
-2. **Archivo → Subir cuaderno** y elige `prevision-prueba-de-concepto.ipynb`.
-3. **Entorno de ejecución → Ejecutar todas**.
+Ábrelo directamente desde este repositorio:
+
+**[Abrir en Google Colab](https://colab.research.google.com/github/JECAOR/qr-empresarial/blob/main/poc-prevision/prevision-prueba-de-concepto.ipynb)**
+
+Y pulsa **Entorno de ejecución → Ejecutar todas**.
 
 Tarda menos de un minuto. `pandas`, `scikit-learn`, `numpy` y `matplotlib` ya
 vienen instalados en Colab: no hay que instalar nada, ni en tu equipo ni en el
 servidor.
 
-El cuaderno funciona tal cual, sin datos externos: la serie con la que se valida
-el modelo se genera dentro.
+No hace falta subir ningún archivo. La serie con la que se valida el modelo se
+genera dentro del cuaderno, y los datos reales los lee del CSV que está en este
+repositorio.
 
-### 2. Con los datos reales del proyecto (opcional)
+### 2. Actualizar los datos reales (opcional)
 
-Colab no puede conectarse a la base de datos, que vive en `localhost`. Exponer
-MySQL a internet para salvar eso sería mala idea y además innecesario: son unas
-pocas decenas de filas.
+El `eventos.csv` de esta carpeta es una foto de la tabla `evento`. Para
+refrescarla:
 
 ```bash
 node poc-prevision/exportar-eventos.mjs
 ```
 
-Deja un `eventos.csv` en esta carpeta. Súbelo a Colab con su panel de archivos,
-al lado del cuaderno, y vuelve a ejecutar las dos últimas celdas. Si no lo
-subes, el cuaderno usa las cifras ya medidas y sigue funcionando igual.
+El exportador necesita el `.env` del backend —lee de ahí las credenciales de
+MySQL— y reutiliza sus dependencias, así que no hay que instalar nada aparte.
 
-El exportador necesita el `.env` del backend —lee las credenciales de MySQL de
-ahí— y reutiliza sus dependencias, así que no hay que instalar nada aparte.
+Colab no puede conectarse a la base de datos, que vive en `localhost`, y
+exponer MySQL a internet para salvar eso sería mala idea además de innecesario:
+son treinta filas. Por eso el dato viaja como CSV y no como conexión.
+
+La celda que lo carga prueba tres orígenes en orden: un `eventos.csv` subido a
+la sesión de Colab, el de este repositorio, y por último las cifras ya medidas.
+Así el cuaderno corre entero aunque no haya red.
 
 ---
 
